@@ -25,13 +25,13 @@ Biokjemi består av mange deler, men de henger tett sammen. Under finner du et t
 ## Fire ideer som går igjen
 Hvis du bare skal ta med deg noen få tanker fra hele emnet, så ta med disse:
 
-1. *Molekylær struktur gir egenskaper som muliggjør biologisk funksjon* \\
+1. *Molekylær struktur gir egenskaper som muliggjør biologisk funksjon* \
    Formen, ladningsfordelingen og bevegeligheten til et molekyl påvirker hva det kan gjøre. Dette knytter kjemisk oppbygning til alt fra membraner til enzymkatalyse.
-2. *Biologisk funksjon oppstår gjennom samspill mellom molekyler* \\
+2. *Biologisk funksjon oppstår gjennom samspill mellom molekyler* \
    Molekyler binder, gjenkjenner og påvirker hverandre gjennom kjemiske vekselvirkninger. Samspillet avhenger av omgivelsene, blant annet pH, temperatur og konsentrasjon.
-3. *Liv er avhengig av energiomsetning og kontroll over kjemiske reaksjoner* \\
+3. *Liv er avhengig av energiomsetning og kontroll over kjemiske reaksjoner* \
    Termodynamikk forklarer hvilke prosesser som er gunstige under gitte betingelser, mens kinetikk forklarer hvor raskt de skjer. Reaksjonskobling og enzymer gjør at celler kan drive og regulere nødvendige prosesser.
-4. *Biologiske systemer lagrer, bruker og viderefører informasjon* \\
+4. *Biologiske systemer lagrer, bruker og viderefører informasjon* \
    Informasjon i DNA kommer til uttrykk gjennom RNA og proteiner. Molekylære mekanismer for kopiering, genuttrykk og regulering knytter denne informasjonen til cellens struktur og aktivitet.
 
 Så: tenk konseptuelt, og **tenk kjemi!** Det er ikke meningen at du skal pugge alt. Prøv heller å forstå *hvorfor*.
@@ -236,7 +236,7 @@ Prøv å svare med egne ord før du åpner svarforslaget.
 
 ::: {.callout-tip collapse="true"}
 ## Svarforslag
-Proteiner, nukleinsyrer, lipider og karbohydrater. Proteiner har amino- og karboksylgrupper og amidbindinger (peptidbindinger) i kjeden, i tillegg til ulike sidekjeder. Nukleinsyrer har fosfatgrupper, hydroksylgrupper på sukkeret og nitrogenholdige baser. Lipider har ofte en karboksylgruppe (eller ester) og lange hydrokarbonhaler. Karbohydrater har mange hydroksylgrupper og en karbonylgruppe (aldehyd eller keton) som i ringform er en halvacetal.
+Proteiner, nukleinsyrer, lipider og karbohydrater. Aminosyrer har amino- og karboksylgrupper og  proteiner har amidbindinger (peptidbindinger), i tillegg til ulike sidekjeder. Nukleinsyrer har fosfatgrupper, hydroksylgrupper på sukkeret og nitrogenholdige baser. Lipider har ofte en karboksylgruppe (eller ester) og lange hydrokarbonhaler. Karbohydrater har mange hydroksylgrupper og en karbonylgruppe (aldehyd eller keton) som i ringform er en halvacetal.
 
 :::
 

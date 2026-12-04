@@ -9,7 +9,8 @@ Denne boka gir en konseptuell innføring i biokjemi, der noen sentrale kjemiske 
 Gjennom forklaringer, modeller, interaktive animasjoner og oppgaver får du øve på å forutsi, undersøke og begrunne. Boka inviterer deg til å arbeide aktivt: Still spørsmål, prøv ut ideer og vurder om forklaringene dine henger sammen. Slik bygger du et faglig grunnlag som du kan bruke også når du møter molekyler og prosesser du aldri har sett før.
 
 ::: {.nokkelpunkt}
-**Biokjemi** Biokjemi er læren om de kjemiske strukturene og prosessene i levende organismer, altså det molekylære grunnlaget for liv.
+**Biokjemi** \
+Biokjemi er læren om de kjemiske strukturene og prosessene i levende organismer, altså det molekylære grunnlaget for liv.
 :::
 
 ## Innhold
