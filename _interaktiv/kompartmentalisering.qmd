@@ -1,12 +1,12 @@
 ```{ojs}
 //| echo: false
-// Reisen fra DNA til ferdig protein, ett trinn om gangen.
-// To veier: (1) protein til bruk i cellen (frie ribosomer i cytosol, uten ER og Golgi; modifiseres i cytosol)
-// og (2) protein som skal ut (ru ER → Golgi → eksocytose). Hvert trinn spilles én gang; trykk på neste trinn.
-// Flere ribosomer leser samme mRNA samtidig (polysom).
+// Et protein som skal ut av cellen, fra DNA til eksocytose, ett trinn om gangen. ER er utelatt.
+// 1 Transkripsjon i kjernen · 2 mRNA ut gjennom en kjernepore · 3 Translasjon (flere ribosomer på samme mRNA)
+// 4 Vesikkel til Golgi, der det kobles på sukkergrupper · 5 Vesikkel til plasmamembranen og eksocytose.
+// Hvert trinn spilles én gang; trykk på neste trinn for å fortsette.
 {
   const ROD = "#e08f8f", BLAA = "#3d7ea6", BLAA2 = "#86b7d6", ORANSJ = "#e0883c", LILLA = "#7a5ca8",
-    GRONN = "#3f8468", GRONN2 = "#5aa889", GULL = "#d9a62c", ROSA = "#d77aa6", FOSFAT = "#c8553f";
+    GRONN = "#3f8468", GRONN2 = "#5aa889", GULL = "#d9a62c", ROSA = "#d77aa6";
   const klem = (x) => Math.max(0, Math.min(1, x));
   const p = (t, a, b) => klem((t - a) / (b - a));
   const glatt = (x) => x * x * (3 - 2 * x);
@@ -15,27 +15,18 @@
   const f1 = (x) => x.toFixed(1);
 
   // ---- tidslinje (sekunder) ----
-  const T4 = 16.9, T5 = T4 + 7.0, TSLUTT = T5 + 6.2;
   const TS = [7.9, 9.4, 10.9], DR = 4.4, TE = TS.map((x) => x + DR);   // ribosomene: start og slutt
-  const STEG_FELLES = [
+  const T4 = 16.9, T5 = T4 + 6.4, TSLUTT = T5 + 5.4;
+  const STEG = [
     { navn: "1 Transkripsjon", t0: 0, t1: 4 },
     { navn: "2 Ut av kjernen", t0: 4, t1: 7.5 },
     { navn: "3 Translasjon", t0: 7.5, t1: T4 },
-  ];
-  const STEG_INNE = [...STEG_FELLES,
-    { navn: "4 Modifisering", t0: T4, t1: T4 + 5.0 },
-  ];
-  const STEG_UT = [...STEG_FELLES,
-    { navn: "4 ER → Golgi", t0: T4, t1: T5 },
+    { navn: "4 Golgi", t0: T4, t1: T5 },
     { navn: "5 Eksocytose", t0: T5, t1: TSLUTT },
-  ];
-  const MODI = [
-    { id: "inne", navn: "Protein til bruk i cellen", steg: STEG_INNE },
-    { id: "ut", navn: "Protein som skal ut", steg: STEG_UT },
   ];
 
   // ---- geometri (viewBox 700 x 420) ----
-  const N = [190, 160], RN = 80, RB = 102, RM = 124;
+  const N = [190, 160], RN = 80;
   const polar = (cx, cy, r, v) => [cx + r * Math.cos(rad(v)), cy + r * Math.sin(rad(v))];
   const bez = (a, c1, c2, b, n = 28) =>
     Array.from({ length: n + 1 }, (_, i) => {
@@ -58,38 +49,27 @@
   const GEN = [228, 140];
   const mrnaInn = pl(bez(GEN, [234, 158], [252, 174], PORE));
   const LIN = mrnaInn.L;
-  // mRNA-et legger seg langs ER-overflaten (vei «ut») eller midt i cytosol (vei «inne»)
-  const arcER = Array.from({ length: 37 }, (_, i) => polar(N[0], N[1], RM, 45 + (73 / 36) * i));
-  const segER = pl(arcER);
+  // translasjon midt i cytosol: mRNA-et legger seg i en vannrett strek, ribosomene glir langs det
   const segCyt = pl(Array.from({ length: 13 }, (_, i) => [lerp(318, 437, i / 12), lerp(166, 172, i / 12) + 3 * Math.sin((Math.PI * i) / 12)]));
-  const VEIER = {
-    ut: {
-      mrna: pl([...mrnaInn.pts, ...bez(PORE, [322, 196], [300, 225], arcER[0]).slice(1), ...arcER.slice(1)]),
-      LW: segER.L,
-      retn: (P) => { const dx = N[0] - P[0], dy = N[1] - P[1], l = Math.hypot(dx, dy); return [dx / l, dy / l]; },  // inn mot ER
-      hvile: [108, 90, 72].map((v) => polar(N[0], N[1], RB, v)),
-    },
-    inne: {
-      mrna: pl([...mrnaInn.pts, ...bez(PORE, [288, 186], [296, 172], segCyt.pts[0]).slice(1), ...segCyt.pts.slice(1)]),
-      LW: segCyt.L,
-      retn: () => [0, 1],                                                                                       // kjeden henger nedover
-      hvile: [[440, 214], [500, 190], [492, 246]],
-    },
-  };
+  const mrna = pl([...mrnaInn.pts, ...bez(PORE, [288, 186], [296, 172], segCyt.pts[0]).slice(1), ...segCyt.pts.slice(1)]);
+  const LW = segCyt.L, SEGSTART = mrna.L - LW;
+  // de tre ferdige proteinene samles i én vesikkel rett nedenfor enden av mRNA-et
+  const C0 = [445, 222], VR = 24;
+  const SLOT = [[-11, -6], [11, -6], [0, 10]], SK = 0.55;           // plass i vesikkelen og størrelse på proteinene
+  // Golgi (fire lag) midt nede; cis-siden øverst, trans-siden nederst
+  const GL = [350, 257.75], GLAG = 16;
+  const V1 = pl(bez(C0, [425, 248], [385, 246], [350, 232]));       // vesikkel fra ribosomene til Golgi
+  const X2 = [404, 322];                                            // ny vesikkel knoppskyter fra siste Golgi-lag
+  const M = [504, 300];                                             // kontaktpunkt ved plasmamembranen
+  const V2 = pl(bez(X2, [450, 330], [490, 320], M));
+  const UT = [[585, 288], [616, 270], [604, 310]];                  // der proteinene havner utenfor cellen
   const KL = [[0, 0], [6, 2], [-5, 4], [3, -6], [-4, -3], [8, -3], [-8, 0], [0, 7]].map(([x, y]) => [x * 1.17, y * 1.17]);
-  const V1S = polar(N[0], N[1], 138, 105);
-  const V1 = pl(bez(V1S, [150, 365], [300, 372], [376, 300]));
-  const GL = [430, 288.75];
-  const X2 = [472, 348];
-  const V2 = pl(bez(X2, [520, 352], [540, 322], [532, 272]));
   const cellePath = "M60 200 C50 90 170 25 300 28 C450 30 565 95 565 210 C565 320 450 382 300 382 C160 382 70 310 60 200Z";
 
   // ---- tilstand ----
   const reduser = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let modus = 1, steg = 0, t = 0, spiller = false, startet = false, W = 700, sist = null;
-  const STEG = () => MODI[modus].steg;
+  let steg = 0, t = 0, spiller = false, startet = false, W = 700, sist = null;
 
-  const modusChips = html`<div class="bk-chiprad"></div>`;
   const stegChips = html`<div class="bk-chiprad"></div>`;
   const pauseKnapp = html`<button class="bk-chip" style="margin-left:auto">Pause</button>`;
   const bilde = html`<div></div>`;
@@ -104,63 +84,52 @@
   const strek = (pts, farge, bredde, op = 1) =>
     `<path d="M${pts.map(([x, y]) => f1(x) + " " + f1(y)).join(" L")}" fill="none" stroke="${farge}" stroke-width="${bredde}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
 
-  // ---- bakgrunn (cellen, kjernen, ER og Golgi) ----
-  function bakgrunn(fs, medEr) {
+  // ---- bakgrunn: cellen, kjernen med DNA og Golgi ----
+  function bakgrunn(fs) {
     const helix = (fase, farge) => {
       const pts = [];
       for (let x = 136; x <= 246; x += 2) pts.push([x, 126 + 7 * Math.sin((x - 136) * 0.45 + fase)]);
       return strek(pts, farge, 2.6);
     };
-    const erPts = [];
-    for (let a = 42; a <= 150; a += 3) erPts.push(polar(N[0], N[1], RB + 2.5 * Math.sin(a * 0.6), a));
-    // ribosomer som sitter fast på andre deler av ru ER (de leser andre mRNA-er)
-    const ribos = [];
-    for (let a = 130; a <= 146; a += 8) { const [x, y] = polar(N[0], N[1], 113, a); ribos.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.2" fill="${GRONN}"/>`); }
     const golgi = [0, 1, 2, 3].map((i) =>
-      `<path d="M${380 + i * 3.75} ${300 + i * 16} q${50 - i * 3.75} -22.5 ${100 - i * 7.5} 0" fill="none" stroke="#d8a54a" stroke-width="7.5" stroke-linecap="round"/>`).join("");
+      `<path d="M${300 + i * 3.75} ${269 + i * GLAG} q${50 - i * 3.75} -22.5 ${100 - i * 7.5} 0" fill="none" stroke="#d8a54a" stroke-width="7.5" stroke-linecap="round"/>`).join("");
     return `
       <path d="${cellePath}" fill="rgba(245,225,140,0.28)"/>
       <circle cx="${N[0]}" cy="${N[1]}" r="${RN}" fill="rgba(120,180,215,0.45)"/>
       <path d="${bue(N[0], N[1], RN, 32, 378)}" fill="none" stroke="${BLAA}" stroke-width="3"/>
       <path d="${bue(N[0], N[1], RN + 4, 32, 378)}" fill="none" stroke="${BLAA}" stroke-width="1.5" opacity="0.6"/>
       ${helix(0, BLAA)}${helix(Math.PI, BLAA2)}
-      ${medEr ? strek(erPts, ROD, 20, 0.85) + strek(erPts, "rgba(255,245,245,0.6)", 8) + ribos.join("") + golgi : ""}
+      ${golgi}
       <path d="${cellePath}" fill="none" stroke="${ROSA}" stroke-width="6"/>
-      ${merke(N[0], N[1] + 50, "Kjerne", fs)}${medEr ? merke(96, 268, "Ru ER", fs) + merke(452, 264, "Golgi", fs) : ""}
+      ${merke(N[0], N[1] + 50, "Kjerne", fs)}${merke(350, 342, "Golgi", fs)}
       ${merke(400, 112, "Cytosol", fs, "currentColor", "middle", 0.7)}
       <line x1="606" y1="122" x2="568" y2="134" stroke="currentColor" stroke-width="1.3" opacity="0.5"/>
       ${merke(694, 126, "Plasmamembran", fs * 0.9, "currentColor", "end")}
       ${merke(694, 22, "Utenfor cellen", fs * 0.9, "currentColor", "end", 0.7)}`;
   }
 
-  // ---- små byggeklosser ----
-  const protein = (x, y, folda, sukker, op = 1, sk = 1) => {
-    let ut = `<g opacity="${op.toFixed(2)}">`;
+  // ---- byggeklosser ----
+  const blob = (x, y, folda = 1, sk = SK) => {
+    let ut = "";
     KL.forEach(([dx, dy]) => (ut += `<circle cx="${f1(x + dx * folda * sk)}" cy="${f1(y + dy * folda * sk)}" r="${f1(4.6 * sk)}" fill="${LILLA}"/>`));
-    for (let k = 0; k < sukker; k++) {
-      const [sx, sy] = polar(x, y, 15 * sk, 45 + 90 * k);
-      ut += `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="3.8" fill="${GULL}" stroke="#fff" stroke-width="0.8"/>`;
-    }
-    return ut + "</g>";
+    return ut;
   };
   const vesikkel = (x, y, r) => (r < 0.5 ? "" : `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="rgba(215,122,166,0.25)" stroke="${ROSA}" stroke-width="2.4"/>`);
-  const ribosom = (P, d, op) =>
-    `<g opacity="${op.toFixed(2)}"><circle cx="${f1(P[0] + d[0] * 7)}" cy="${f1(P[1] + d[1] * 7)}" r="9.5" fill="${GRONN}"/>
-      <circle cx="${f1(P[0] - d[0] * 9)}" cy="${f1(P[1] - d[1] * 9)}" r="6.5" fill="${GRONN2}"/></g>`;
+  const ribosom = (P, op) =>
+    `<g opacity="${op.toFixed(2)}"><circle cx="${f1(P[0])}" cy="${f1(P[1] + 7)}" r="9.5" fill="${GRONN}"/>
+      <circle cx="${f1(P[0])}" cy="${f1(P[1] - 9)}" r="6.5" fill="${GRONN2}"/></g>`;
+  const sukker = (x, y, r = 3.6) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${GULL}" stroke="#fff" stroke-width="0.8"/>`;
 
   // ---- ramme for tidspunkt t ----
   function ramme(fs) {
     const o = [], sk = fs * 0.95;
-    const vei = VEIER[modus === 1 ? "ut" : "inne"];
-    const { mrna, LW, retn, hvile } = vei;
-    const segStart = mrna.L - LW;
 
     // 1) genet lyser opp
     const gen = p(t, 0, 0.8) * (1 - p(t, 4, 5));
     if (gen > 0.01) o.push(`<rect x="206" y="110" width="44" height="32" rx="12" fill="rgba(240,190,60,0.5)" opacity="${gen.toFixed(2)}"/>`);
     o.push(merke(168, 104, "DNA", sk, BLAA, "middle", p(t, 0, 0.6) * (1 - p(t, 4, 5.5))));
 
-    // 2) mRNA: vokser ut av genet, glir gjennom poren og legger seg langs ER / i cytosol
+    // 2) mRNA vokser ut av genet, glir gjennom poren og legger seg midt i cytosol
     const hode = t < 4 ? lerp(0, LIN, glatt(p(t, 0.7, 3.8))) : lerp(LIN, mrna.L, glatt(p(t, 4, 7)));
     const hale = t < 4 ? 0 : Math.max(0, hode - LW);
     const mOp = p(t, 0.7, 1.2) * (1 - p(t, TE[2] + 0.2, TE[2] + 1.2));
@@ -173,92 +142,86 @@
       }
       o.push(strek(pts, ORANSJ, 3.6, mOp));
       if (t < 7.5) { const [mx, my] = ved(mrna, (hale + hode) / 2); o.push(merke(mx + 14, my - 6, "mRNA", sk, ORANSJ, "start", mOp)); }
-      else { const P = ved(mrna, segStart + 2), d = retn(P); o.push(merke(P[0] - d[0] * 34, P[1] - d[1] * 34 + 4, "mRNA", sk, ORANSJ, "middle", mOp)); }
+      else { const P = ved(mrna, SEGSTART + 2); o.push(merke(P[0] + 6, P[1] - 28, "mRNA", sk, ORANSJ, "end", mOp)); }
     }
     o.push(merke(PORE[0] + 22, PORE[1] - 12, "kjernepore", sk * 0.85, "currentColor", "start", p(t, 4.3, 4.9) * (1 - p(t, 6.2, 6.8)) * 0.85));
 
-    // 3) flere ribosomer leser samme mRNA: de glir langs det, og kjedene vokser
+    // 3) tre ribosomer leser samme mRNA; kjedene henger nedover, og ferdige proteiner glir ned i vesikkelen
     let merkeP = null;
-    const proteiner = [];
+    const foer = [];                                                  // proteinenes plass før vesikkelen drar
     for (let i = 0; i < 3; i++) {
       const u = p(t, TS[i], TE[i]);
-      const P = ved(mrna, segStart + u * LW), d = retn(P);
+      const P = ved(mrna, SEGSTART + u * LW);
       const op = p(t, TS[i], TS[i] + 0.3) * (1 - p(t, TE[i], TE[i] + 0.3));
       if (op > 0.02) {
-        o.push(ribosom(P, d, op));
+        o.push(ribosom(P, op));
         const antall = Math.min(7, Math.floor(u * 7) + 1);
         for (let j = 0; j < antall; j++) {
           const k = 19 + 3 * j, sv = 1.6 * Math.sin(j * 1.2 + t * 3);
-          o.push(`<circle cx="${f1(P[0] + d[0] * k - d[1] * sv)}" cy="${f1(P[1] + d[1] * k + d[0] * sv)}" r="2.9" fill="${LILLA}" opacity="${op.toFixed(2)}"/>`);
+          o.push(`<circle cx="${f1(P[0] - sv)}" cy="${f1(P[1] + k)}" r="2.9" fill="${LILLA}" opacity="${op.toFixed(2)}"/>`);
         }
-        if (i === 1 || (i === 0 && t < TS[1])) merkeP = { P, d, op };
+        if (i === 1 || (i === 0 && t < TS[1])) merkeP = { P, op };
       }
-      // ferdig protein: brettes sammen og glir til sin plass
       if (t >= TE[i]) {
-        const Pe = ved(mrna, segStart + LW), de = retn(Pe);
-        const S = [Pe[0] + de[0] * 28, Pe[1] + de[1] * 28];
+        const Pe = ved(mrna, SEGSTART + LW), S = [Pe[0], Pe[1] + 28];
         const f = glatt(p(t, TE[i], TE[i] + 0.4)), g = glatt(p(t, TE[i] + 0.4, TE[i] + 1.3));
-        proteiner.push({ x: lerp(S[0], hvile[i][0], g), y: lerp(S[1], hvile[i][1], g), folda: lerp(0.55, 1, f) });
+        foer.push({ x: lerp(S[0], C0[0] + SLOT[i][0], g), y: lerp(S[1], C0[1] + SLOT[i][1], g), folda: lerp(0.55, 1, f) });
       }
     }
-    if (merkeP) {
-      const { P, d, op } = merkeP;
-      o.push(merke(P[0] - d[0] * 30, P[1] - d[1] * 30 + 4, modus === 1 ? "Ribosomer" : "Frie ribosomer", sk * 0.95, GRONN, "middle", op));
-    }
+    if (merkeP) o.push(merke(merkeP.P[0], merkeP.P[1] - 30, "Ribosomer", sk * 0.95, GRONN, "middle", merkeP.op));
 
-    // 4) proteinet: det første ferdige følges videre (vei «ut»); de andre blir liggende
-    let sporet = null, vr = 0, vpos = null, sukker = 0, etikett = "protein";
-    const lumenSk = modus === 1 ? 0.7 : 0.9;   // proteinene er mindre enn rommet de ligger i
-    if (modus === 1 && t >= T4) {
-      if (t < T4 + 0.8) {
-        const f = glatt(p(t, T4, T4 + 0.8));
-        sporet = [lerp(hvile[0][0], V1S[0], f), lerp(hvile[0][1], V1S[1], f)]; vr = 19 * f; vpos = V1S;
-      } else if (t < T4 + 3.5) {
-        sporet = vpos = ved(V1, glatt(p(t, T4 + 0.8, T4 + 3.5)) * V1.L); vr = 19;
-      } else if (t < T4 + 4.4) {
-        const f = glatt(p(t, T4 + 3.5, T4 + 4.0));
-        const m = V1.pts[V1.pts.length - 1];
-        vpos = m; vr = 19 * (1 - f);
-        sporet = [lerp(m[0], GL[0], f), lerp(m[1], GL[1], f)];
-      } else if (t < T4 + 6.4) {
-        const q = p(t, T4 + 4.4, T4 + 6.4);
-        sporet = [GL[0], GL[1] + 48 * glatt(q)]; sukker = Math.min(4, Math.floor(q * 4.99));
-      } else if (t < T5 + 0.2) {
-        const f = glatt(p(t, T4 + 6.4, T5));
-        sporet = [lerp(GL[0], X2[0], f), lerp(GL[1] + 48, X2[1], f)]; sukker = 4; vr = 19 * f; vpos = X2;
-      } else if (t < T5 + 3.1) {
-        sporet = vpos = ved(V2, glatt(p(t, T5 + 0.2, T5 + 3.1)) * V2.L); sukker = 4; vr = 19;
+    // 4) proteinene (og vesikkelen de ligger i): vesikkel → Golgi (sukker) → ny vesikkel → eksocytose
+    let cc = C0, vr = 0, mods = 0, pos = null, fase = "foer", u5 = 0;
+    if (t < T4) {
+      vr = VR * glatt(p(t, TE[0] + 0.3, TE[0] + 0.9));
+      pos = foer;
+    } else {
+      const tt = t - T4;
+      if (tt < 2.7) { cc = ved(V1, glatt(p(tt, 0, 2.7)) * V1.L); vr = VR; fase = "reise"; }
+      else if (tt < 3.6) {
+        const f = glatt(p(tt, 2.7, 3.2)), m = V1.pts[V1.pts.length - 1];
+        vr = VR * (1 - f); cc = [lerp(m[0], GL[0], f), lerp(m[1], GL[1], f)]; fase = "golgi";
+      } else if (tt < 5.6) {
+        const q = p(tt, 3.6, 5.6);
+        cc = [GL[0], GL[1] + 3 * GLAG * glatt(q)]; mods = Math.min(4, Math.floor(q * 4.99)); fase = "golgi";
+      } else if (tt < 6.4) {
+        const f = glatt(p(tt, 5.6, 6.4));
+        cc = [lerp(GL[0], X2[0], f), lerp(GL[1] + 3 * GLAG, X2[1], f)]; vr = VR * f; mods = 4; fase = "golgi";
       } else {
-        const m = V2.pts[V2.pts.length - 1];
-        const f = glatt(p(t, T5 + 3.1, T5 + 4.1)), g = glatt(p(t, T5 + 4.1, T5 + 5.7));
-        sporet = t < T5 + 4.1 ? [lerp(m[0], 598, f), lerp(m[1], 262, f)] : [lerp(598, 646, g), lerp(262, 236, g)];
-        sukker = 4; vr = 19 * (1 - f); vpos = m;
+        u5 = tt - 6.4; mods = 4;
+        if (u5 < 0.2) { cc = X2; vr = VR; fase = "reise"; }
+        else if (u5 < 2.7) { cc = ved(V2, glatt(p(u5, 0.2, 2.7)) * V2.L); vr = VR; fase = "reise"; }
+        else { cc = M; vr = VR * (1 - glatt(p(u5, 2.7, 3.7))); fase = "ute"; }
       }
-    }
-    proteiner.forEach((q, i) => {
-      if (i === 0 && sporet) return;
-      o.push(protein(q.x, q.y, q.folda, 0, 1, lumenSk));
-    });
-    if (sporet) {
-      if (vpos) o.push(vesikkel(vpos[0], vpos[1], vr));
-      o.push(protein(sporet[0], sporet[1], 1, sukker, 1, lerp(lumenSk, 1, glatt(p(t, T4, T4 + 0.8)))));
-      if (vr > 10) o.push(merke(sporet[0], sporet[1] - vr - 6, "vesikkel", sk * 0.9, ROSA));
-      else o.push(merke(sporet[0], sporet[1] - 21, etikett, sk, LILLA));
-      if (sukker >= 1 && t < T5) o.push(merke(GL[0] + 82, sporet[1] + 4, "sukker", sk * 0.9, GULL, "start"));
-    } else if (proteiner.length) {
-      const q = proteiner[0];
-      o.push(merke(q.x, q.y + 32, etikett, sk, LILLA, "middle", p(t, TE[0] + 0.5, TE[0] + 1.1)));
-    }
-    // veien «inne»: proteinene modifiseres i cytosol, her ved at fosfatgrupper festes på (fosforylering)
-    if (modus === 0 && t >= T4) {
-      proteiner.forEach((q, i) => {
-        const ts = T4 + 0.5 + 0.8 * i;
-        const f = glatt(p(t, ts, ts + 1.2)), op = p(t, ts, ts + 0.3);
-        const x = lerp(q.x + 44, q.x + 16, f), y = lerp(q.y - 54, q.y - 14, f);   // kommer ovenfra, innenfor cellen
-        o.push(`<g opacity="${op.toFixed(2)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="${FOSFAT}" stroke="#fff" stroke-width="1.2"/>
-          <text x="${f1(x)}" y="${f1(y)}" dy="0.36em" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">P</text></g>`);
+      pos = SLOT.map(([dx, dy], i) => {
+        if (fase === "ute") {
+          const g = glatt(p(u5, 2.8 + 0.15 * i, 5.2));
+          return { x: lerp(M[0] + dx, UT[i][0], g), y: lerp(M[1] + dy, UT[i][1], g), folda: 1, sk: lerp(SK, 0.85, g) };
+        }
+        return { x: cc[0] + dx, y: cc[1] + dy, folda: 1 };
       });
-      o.push(merke(proteiner[0].x + 24, proteiner[0].y - 36, "fosforylering", sk, FOSFAT, "end", p(t, T4 + 0.4, T4 + 1.0)));
+    }
+    if (vr > 0.5) o.push(vesikkel(cc[0], cc[1], vr));
+    pos.forEach((q) => o.push(blob(q.x, q.y, q.folda, q.sk || SK)));
+    // sukkergrupper rundt proteinene mens de er samlet, og ett sukker på hvert protein etter at de er sluppet ut
+    if (fase !== "ute") for (let k = 0; k < mods; k++) { const [mx, my] = polar(cc[0], cc[1], 18, 45 + 90 * k); o.push(sukker(mx, my, 4.2)); }
+    else pos.forEach((q) => { const e = p(u5, 3.0, 3.6); if (e > 0.02) o.push(`<g opacity="${e.toFixed(2)}">${sukker(q.x + 12, q.y - 12, 4.2)}</g>`); });
+
+    // etiketter som følger proteinene
+    const pOp = p(t, TE[0] + 0.5, TE[0] + 1.1);
+    if (vr > 12) {
+      if (t < TE[2] + 1.3) o.push(merke(cc[0] + vr + 8, cc[1] + 4, "protein", sk, LILLA, "start", pOp));   // mens kjedene fortsatt henger over vesikkelen
+      else {
+        o.push(merke(cc[0], cc[1] - vr - 6, "vesikkel", sk * 0.9, ROSA));
+        o.push(merke(cc[0], cc[1] - vr - 21, "protein", sk, LILLA));
+      }
+    } else if (fase === "golgi") {
+      o.push(merke(cc[0] - 30, cc[1] + 4, "protein", sk, LILLA, "end", pOp));
+      if (mods >= 1) o.push(merke(cc[0] + 30, cc[1] + 4, "sukker", sk * 0.9, GULL, "start"));
+    } else if (fase === "ute") {
+      o.push(merke(UT[1][0], UT[1][1] - 24, "protein", sk, LILLA, "middle", p(u5, 3.2, 4.2)));
+    } else if (t >= TE[0] + 0.5) {
+      o.push(merke(pos[0].x, pos[0].y - 22, "protein", sk, LILLA, "middle", pOp));
     }
     return o.join("");
   }
@@ -267,11 +230,10 @@
   function tegn() {
     const fs = 13 * Math.max(1, Math.pow(700 / W, 0.55));
     bilde.innerHTML = `<svg viewBox="0 0 700 420" style="width:100%;max-width:${W}px;height:auto;display:block;margin:0 auto" role="img"
-      aria-label="Et protein følges fra DNA i kjernen via mRNA og ribosomer, enten til bruk i cytosol eller via ru ER, Golgi og vesikler ut av cellen." font-family="inherit">
-      ${bakgrunn(fs, modus === 1)}${ramme(fs)}</svg>`;
-    const s = STEG()[steg];
+      aria-label="Et protein følges fra DNA i kjernen via mRNA og ribosomer, pakkes i en vesikkel, får sukker i Golgi og slippes ut av cellen ved eksocytose." font-family="inherit">
+      ${bakgrunn(fs)}${ramme(fs)}</svg>`;
+    const s = STEG[steg];
     const ferdig = !spiller && t >= s.t1 - 1e-6, pauset = !spiller && !ferdig && t > s.t0;
-    modusChips.querySelectorAll("button").forEach((b, j) => b.classList.toggle("valgt", j === modus));
     stegChips.querySelectorAll("button.steg").forEach((b, j) => {
       b.classList.toggle("valgt", j === steg);
       b.style.boxShadow = ferdig && j === steg + 1 ? `0 0 0 2.5px ${GRONN}` : "";
@@ -281,30 +243,20 @@
   }
   function gaaTil(k) {
     steg = k;
-    const s = STEG()[k];
-    t = reduser ? s.t1 : s.t0;
+    t = reduser ? STEG[k].t1 : STEG[k].t0;
     spiller = !reduser;
     startet = true;
     tegn();
   }
-  function bygStegChips() {
-    stegChips.replaceChildren();
-    STEG().forEach((s, i) => {
-      const b = html`<button class="bk-chip steg">${s.navn}</button>`;
-      b.onclick = () => gaaTil(i);
-      stegChips.append(b);
-    });
-    stegChips.append(pauseKnapp);
-  }
-  MODI.forEach((m, i) => {
-    const b = html`<button class="bk-chip">${m.navn}</button>`;
-    b.onclick = () => { modus = i; bygStegChips(); gaaTil(0); };
-    modusChips.append(b);
+  STEG.forEach((s, i) => {
+    const b = html`<button class="bk-chip steg">${s.navn}</button>`;
+    b.onclick = () => gaaTil(i);
+    stegChips.append(b);
   });
+  stegChips.append(pauseKnapp);
   pauseKnapp.onclick = () => { spiller = !spiller; tegn(); };
-  bygStegChips();
 
-  const rot = html`<div class="bk-aa-boks">${modusChips}${stegChips}${bilde}</div>`;
+  const rot = html`<div class="bk-aa-boks">${stegChips}${bilde}</div>`;
   tegn();
 
   let anim, synlig = true;
@@ -313,7 +265,7 @@
     sist = nå;
     if (synlig && spiller) {
       t += dt;
-      const slutt = STEG()[steg].t1;
+      const slutt = STEG[steg].t1;
       if (t >= slutt) { t = slutt; spiller = false; }
       tegn();
     }
