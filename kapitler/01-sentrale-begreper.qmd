@@ -253,6 +253,8 @@ Vann, ioner (Na⁺, K⁺, Ca²⁺ …), mange vitaminer og små mellomprodukter 
 
 **Oppgave 3.** Hvilken kategori ville du satt kolesterol i? Begrunn svaret.
 
+![Kolesterol](../bilder/kolesterol.svg)
+
 ::: {.callout-tip collapse="true"}
 ## Svarforslag
 Lipider. Kolesterol er stort sett hydrofobt, det er ikke en polymer, og det er en viktig del av membraner. Det har bare en liten polar hydroksylgruppe.
