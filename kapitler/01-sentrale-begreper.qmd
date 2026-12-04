@@ -211,13 +211,9 @@ Tenk på der du bor. Ville det vært smart å ha do og kjøkken i samme rom? Nep
 
 Cellen gjør det samme, og dette kalles **kompartmentalisering**. Cellekjernen beskytter og forvalter arvestoffet. Lysosomene har et surt miljø som kan bryte ned de fleste molekyler, og det er bra at dette skjer *innpakket*. Mitokondriene har sitt eget miljø der energiproduksjonen kan foregå effektivt.
 
-Følg et eksempelprotein fra start til slutt, og du har et fint bilde på hvordan alt henger sammen:
+La oss illustrere både det sentrale dogmet og hvordan stoffer kan flyte mellom ulike organeller i cellen ved å følge hvordan et protein blir til:
 
-1. Genet *transkriberes* til mRNA i **kjernen**.
-2. mRNA forlater kjernen gjennom en pore og møter et **ribosom**.
-3. Ribosomet *translaherer* mRNA til et protein. Hvis proteinet skal ut av cellen, skjer dette ved det **ru ER**, der proteinet foldes og modifiseres.
-4. Proteinet pakkes i en **vesikkel** og sendes til **Golgi**, der det blir modifisert med sukkergrupper.
-5. Nye vesikler fører proteinet til **plasmamembranen**, og med eksocytose (sammensmelting av vesiklene med cellemembranen) slippes det ut av cellen.
+{{< include ../_interaktiv/kompartmentalisering.qmd >}}
 
 ## Oppsummering {#sec-oppsummering}
 
