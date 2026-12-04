@@ -7,56 +7,39 @@ viewof celletype = Inputs.radio(["Dyrecelle", "Plantecelle", "Bakterie"], {value
 //| echo: false
 info = ({
   cyto: {navn: "Cytoplasma", farge: "amber",
-    tekst: "Innsiden av cellen. Man trodde først at dette var en slags «suppe», men det er mye mer organisert, med et nettverk av tråder som kalles cytoskjelettet. Det gir cellen form og er «veier» for transport.",
-    analogi: "Gulv, vegger og ganger i huset: det som holder alt på plass og lar deg komme deg rundt."},
+    tekst: "Innsiden av cellen. Man trodde først at dette var en slags «suppe», men det er mye mer organisert, med et nettverk av tråder som kalles cytoskjelettet. Det gir cellen form og er «veier» for transport."},
   membran: {navn: "Plasmamembran", farge: "coral",
-    tekst: "Et lipid-dobbeltlag med proteiner i. Holder sammen cellen og beskytter den, og er selektiv i hva den slipper gjennom. Proteinene i membranen hjelper glukose, aminosyrer og lignende inn, og tar imot informasjon.",
-    analogi: "En kravstor dørvakt."},
+    tekst: "Et lipid-dobbeltlag med proteiner i. Holder sammen cellen og beskytter den, og er selektiv i hva den slipper gjennom. Proteinene i membranen hjelper glukose, aminosyrer og lignende inn, og tar imot informasjon."},
   kjerne: {navn: "Cellekjerne", farge: "blue",
-    tekst: "Den største organellen og informasjonssenteret til cellen. Her ligger genomet. Porer lar stoffer gå inn og ut. Det er her gener uttrykkes selektivt: til riktig tid og i riktig mengde.",
-    analogi: "Biblioteket med kokeboka."},
+    tekst: "Den største organellen og informasjonssenteret til cellen. Her ligger genomet. Porer lar stoffer gå inn og ut. Det er her gener uttrykkes selektivt: til riktig tid og i riktig mengde."},
   mito: {navn: "Mitokondrium", farge: "coral",
-    tekst: "Cellens kraftverk. Mesteparten av energien en typisk celle bruker, lages her: drivstoffmolekyler forbrennes til karbondioksid og vann, og energien lagres i ATP. Har to membraner. Den indre membranen avgrenser matriksen.",
-    analogi: "Kraftverket i kjelleren."},
+    tekst: "Cellens kraftverk. Mesteparten av energien en typisk celle bruker, lages her: drivstoffmolekyler forbrennes til karbondioksid og vann, og energien lagres i ATP. Har to membraner. Den indre membranen avgrenser matriksen."},
   er: {navn: "Endoplasmatisk retikulum (ER)", farge: "coral",
-    tekst: "Et nettverk av membranavgrensede hulrom. Det henger sammen med kjernemembranen. Det ru ER har ribosomer som lager proteiner for membraner eller for å skilles ut, og i hulrommet foldes og modifiseres proteinene. Det glatte ER lager lipider og håndterer lipidløselige stoffer (også mange medisiner).",
-    analogi: "Fabrikken der varene lages og pakkes."},
+    tekst: "Et nettverk av membranavgrensede hulrom. Det henger sammen med kjernemembranen. Det ru ER har ribosomer som lager proteiner for membraner eller for å skilles ut, og i hulrommet foldes og modifiseres proteinene. Det glatte ER lager lipider og håndterer lipidløselige stoffer (også mange medisiner)."},
   golgi: {navn: "Golgiapparatet", farge: "amber",
-    tekst: "En stabel av membraner som mottar vesikler fra ER. Her prosesseres proteinene videre, blant annet ved at sukker kobles på (glykosylering), før de sendes videre i nye vesikler.",
-    analogi: "Postkontoret som sorterer og sender pakkene videre."},
+    tekst: "En stabel av membraner som mottar vesikler fra ER. Her prosesseres proteinene videre, blant annet ved at sukker kobles på (glykosylering), før de sendes videre i nye vesikler."},
   lyso: {navn: "Lysosom", farge: "amber",
-    tekst: "Fylt med fordøyelsesenzymer og et surt miljø. Bryter ned materiale og skadde organeller, og frigjør små molekyler som cellen kan bruke som byggesteiner eller drivstoff.",
-    analogi: "Gjenvinningsstasjonen."},
+    tekst: "Fylt med fordøyelsesenzymer og et surt miljø. Bryter ned materiale og skadde organeller, og frigjør små molekyler som cellen kan bruke som byggesteiner eller drivstoff."},
   vesikkel: {navn: "Vesikler", farge: "blue",
-    tekst: "Små membranposer som frakter stoffer rundt i cellen. Ved eksocytose smelter vesikler sammen med plasmamembranen og slipper ut innholdet. Motsatt bringer endocytose næring eller fremmedstoffer inn i cellen.",
-    analogi: "Budbilene i cellen."},
+    tekst: "Små membranposer som frakter stoffer rundt i cellen. Ved eksocytose smelter vesikler sammen med plasmamembranen og slipper ut innholdet. Motsatt bringer endocytose næring eller fremmedstoffer inn i cellen."},
   ribo: {navn: "Ribosomer", farge: "green",
-    tekst: "Her skjer translasjonen: ribosomene leser mRNA og setter sammen aminosyrer til proteiner. Frie ribosomer lager proteiner som skal brukes inne i cellen. Ribosomer på ru ER lager proteiner for membranen eller for å skilles ut.",
-    analogi: "Kokken som følger oppskriften."},
+    tekst: "Her skjer translasjonen: ribosomene leser mRNA og setter sammen aminosyrer til proteiner. Frie ribosomer lager proteiner som skal brukes inne i cellen. Ribosomer på ru ER lager proteiner for membranen eller for å skilles ut."},
   vakuole: {navn: "Vakuole (planter)", farge: "blue",
-    tekst: "En stor, vannfylt organell i planteceller. Brukes til struktur og lagring av vann, næring og salter.",
-    analogi: "Vanntanken og spiskammeret."},
+    tekst: "En stor, vannfylt organell i planteceller. Brukes til struktur og lagring av vann, næring og salter."},
   kloro: {navn: "Kloroplast (planter)", farge: "green",
-    tekst: "En organell med dobbel membran, som bare finnes i planteceller (og alger). Her omdannes sollys til kjemisk energi: fotosyntese.",
-    analogi: "Solcellepanelet."},
+    tekst: "En organell med dobbel membran, som bare finnes i planteceller (og alger). Her omdannes sollys til kjemisk energi: fotosyntese."},
   vegg: {navn: "Cellevegg (planter)", farge: "green",
-    tekst: "Et stivt lag utenfor plasmamembranen i planteceller. Det består i stor grad av cellulose. PS: hvilken gruppe biomolekyler tilhører cellulose? (Se sorteringsspillet.)",
-    analogi: "Murveggen utenfor døra."},
+    tekst: "Et stivt lag utenfor plasmamembranen i planteceller. Det består i stor grad av cellulose. PS: hvilken gruppe biomolekyler tilhører cellulose? (Se sorteringsspillet.)"},
   ytre: {navn: "Ytre membran", farge: "coral",
-    tekst: "I bakterier som E. coli finnes to membraner: en ytre og en indre (plasmamembranen). Den ytre membranen er den første barrieren mot omverdenen.",
-    analogi: "Yttergjerdet."},
+    tekst: "I bakterier som E. coli finnes to membraner: en ytre og en indre (plasmamembranen). Den ytre membranen er den første barrieren mot omverdenen."},
   bvegg: {navn: "Cellevegg og periplasma", farge: "green",
-    tekst: "Mellom de to membranene ligger et rom (periplasma) med en tynn, stiv cellevegg som gir bakterien form og styrke.",
-    analogi: "Muren mellom to gjerder."},
+    tekst: "Mellom de to membranene ligger et rom (periplasma) med en tynn, stiv cellevegg som gir bakterien form og styrke."},
   indre: {navn: "Indre membran (plasmamembran)", farge: "coral",
-    tekst: "Selve plasmamembranen, et lipid-dobbeltlag med proteiner, som i andre celler. Her sitter blant annet proteiner som transporterer stoffer inn og ut.",
-    analogi: "Dørvakten, også her."},
+    tekst: "Selve plasmamembranen, et lipid-dobbeltlag med proteiner, som i andre celler. Her sitter blant annet proteiner som transporterer stoffer inn og ut."},
   nukleoid: {navn: "Nukleoid", farge: "blue",
-    tekst: "Området midt i bakteriecellen der arvestoffet ligger. Ingen kjernemembran, så DNA ligger fritt i cytoplasma. Det betyr også at DNA-avlesning og proteinproduksjon kan skje i samme rom.",
-    analogi: "Kokeboka som ligger fremme på kjøkkenet."},
+    tekst: "Området midt i bakteriecellen der arvestoffet ligger. Ingen kjernemembran, så DNA ligger fritt i cytoplasma. Det betyr også at DNA-avlesning og proteinproduksjon kan skje i samme rom."},
   plasmid: {navn: "Plasmid", farge: "blue",
-    tekst: "Små, ringformede biter av ekstra DNA som mange bakterier har i tillegg til hovedkromosomet. Brukes også mye i bioteknologi.",
-    analogi: "Et ekstra hefte med noen få oppskrifter."}
+    tekst: "Små, ringformede biter av ekstra DNA som mange bakterier har i tillegg til hovedkromosomet. Brukes også mye i bioteknologi."}
 })
 ```
 
@@ -151,7 +134,7 @@ tegninger = {
       {id: "kjerne", kropp: kjerne(200, 95, 34)},
       {id: "mito", kropp: svg`<g>${mito(290, 70, 5, 0.7)}${mito(440, 340, -10, 0.7)}</g>`},
       {id: "golgi", kropp: golgi(400, 66, 0.6)},
-      {id: "kloro", kropp: svg`<g>${kloro(130, 280, -20)}${kloro(510, 250, 20)}${kloro(510, 105, -25)}${kloro(330, 345, 0)}</g>`},
+      {id: "kloro", kropp: svg`<g>${kloro(146, 281, -20)}${kloro(510, 250, 80)}${kloro(495, 111, -25)}${kloro(277, 345, 0)}</g>`},
       {id: "ribo", kropp: ribo([[125, 200], [150, 165], [480, 60], [180, 340], [440, 170]])},
       {id: "membran", kropp: svg`<rect x="92" y="47" width="456" height="331" rx="20" class="mem"/>`},
       {id: "vegg", kropp: svg`<rect x="80" y="35" width="480" height="355" rx="26" class="vegg"/>`}
@@ -183,7 +166,7 @@ tegninger = {
     const i = info[id];
     els.forEach(g => g.classList.toggle("valgt", g.dataset.id === id));
     panel.className = "bk-panel k-" + i.farge;
-    panel.innerHTML = `<h4>${i.navn}</h4><p>${i.tekst}</p><p><strong>Tenk deg:</strong> ${i.analogi}</p>`;
+    panel.innerHTML = `<h4>${i.navn}</h4><p>${i.tekst}</p>`;
   };
   els.forEach(g => {
     g.addEventListener("click", () => velg(g.dataset.id));
