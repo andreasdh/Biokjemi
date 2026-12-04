@@ -88,7 +88,7 @@ Disse atomene er ikke tilfeldig blandet. De er satt sammen til fire hovedtyper *
 3. **Lipider**
 4. **Karbohydrater**
 
-Tre av dem (proteiner, nukleinsyrer og karbohydrater) er **polymerer**: lange kjeder bygget av mindre, gjentatte enheter som kalles **monomerer**. Tenk på det som perler på en snor, der selve snora holdes sammen av kjemiske bindinger. Lipidene er litt annerledes, og vi kommer tilbake til hvorfor.
+Tre av dem (proteiner, nukleinsyrer og karbohydrater) er **polymerer**: lange kjeder bygget av mindre, gjentatte enheter som kalles **monomerer**. Lipidene er litt annerledes, og vi kommer tilbake til hvorfor.
 
 **Klikk deg gjennom fanene** for å bli kjent med hver av gruppene.
 
@@ -125,7 +125,7 @@ Tre av dem (proteiner, nukleinsyrer og karbohydrater) er **polymerer**: lange kj
 
 - **Brensel:** glukose er cellenes viktigste drivstoff. Det lagres som *glykogen* i lever og muskler, og som *stivelse* i planter.
 - **Byggemateriale:** cellulose gir planter sterke cellevegger.
-- **«Kjennemerker»:** sukker på celleoverflater er viktig for kommunikasjon mellom celler.
+- **«Kjennemerker»:** karbohydrater på celleoverflater er viktig for kommunikasjon mellom celler.
 
 :::
 
@@ -140,7 +140,7 @@ Tre av dem (proteiner, nukleinsyrer og karbohydrater) er **polymerer**: lange kj
 
 ### Prøv selv: sorter molekylene {#sec-sorter}
 
-Nå er det din tur. Hvilken gruppe hører hvert molekyl til? Noen er enkle, og noen er litt lure. Det er lov å gjette. Svaret kommer med en forklaring.
+Nå er det din tur. Hvilken gruppe hører hvert molekyl til? Svaret kommer med en forklaring.
 
 {{< include ../_interaktiv/sortering.qmd >}}
 
@@ -152,7 +152,7 @@ ATP er cellens «energivaluta». Det er et *nukleotid*, den samme typen byggeste
 
 ## Det sentrale dogmet {#sec-dogme}
 
-Nå har vi sett helt overordnet på de ulike biomolekylene. Men hvordan vet cellen hvordan vi skal bli den vi er? Svaret ligger i et av biologiens viktigste prinsipper:
+Nå har vi sett helt overordnet på de ulike biomolekylene. Men hvordan vet cellene våre hvordan vi skal bli den vi er? Svaret ligger i et av biologiens viktigste prinsipper:
 
 ::: {.nokkelpunkt}
 **Det sentrale dogmet:** Informasjon flyter fra **DNA → RNA → protein**.
@@ -169,7 +169,7 @@ En oppskrift kalles et **gen**, og alle genene til en organisme kalles **genomet
 
 ### Prøv selv: fra DNA til protein {#sec-dogme-sim}
 
-Under kan du se hva som skjer med en kort DNA-sekvens. Hver gruppe på tre baser, et **kodon**, tilsvarer én aminosyre. Prøv de ferdige eksemplene, og så kan du endre bokstavene selv. Hva skjer med proteinet?
+Under kan du se hva som skjer med en kort DNA-sekvens. Hver gruppe på tre baser, et **kodon**, tilsvarer én aminosyre. Prøv de ferdige eksemplene, og så kan du endre bokstavene selv. Hva skjer med proteinet? Vi skal se nærmere på denne prosessen seinere i boka.
 
 {{< include ../_interaktiv/dogme.qmd >}}
 
