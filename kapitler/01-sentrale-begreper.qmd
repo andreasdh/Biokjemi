@@ -23,18 +23,21 @@ Biokjemi består av mange deler, men de henger tett sammen. Under finner du et t
 
 ::: {.callout-tip}
 ## Fire ideer som går igjen
-Hvis du bare skal ta med deg noen få tanker fra hele emnet, så ta med disse:
+Hvis du skal ta med deg noen få tanker fra hele emnet, så ta med disse:
 
 1. *Molekylær struktur gir egenskaper som muliggjør biologisk funksjon* \
-   Formen, ladningsfordelingen og bevegeligheten til et molekyl påvirker hva det kan gjøre. Dette knytter kjemisk oppbygning til alt fra membraner til enzymkatalyse.
-2. *Biologisk funksjon oppstår gjennom samspill mellom molekyler* \
-   Molekyler binder, gjenkjenner og påvirker hverandre gjennom kjemiske vekselvirkninger. Samspillet avhenger av omgivelsene, blant annet pH, temperatur og konsentrasjon.
-3. *Liv er avhengig av energiomsetning og kontroll over kjemiske reaksjoner* \
-   Termodynamikk forklarer hvilke prosesser som er gunstige under gitte betingelser, mens kinetikk forklarer hvor raskt de skjer. Reaksjonskobling og enzymer gjør at celler kan drive og regulere nødvendige prosesser.
-4. *Biologiske systemer lagrer, bruker og viderefører informasjon* \
-   Informasjon i DNA kommer til uttrykk gjennom RNA og proteiner. Molekylære mekanismer for kopiering, genuttrykk og regulering knytter denne informasjonen til cellens struktur og aktivitet.
+Formen, ladningsfordelingen og bevegeligheten til et molekyl påvirker hva det kan gjøre. Dette knytter kjemisk oppbygning til alt fra membraner til enzymkatalyse.
 
-Så: tenk konseptuelt, og **tenk kjemi!** Det er ikke meningen at du skal pugge alt. Prøv heller å forstå *hvorfor*.
+2. *Biologisk funksjon oppstår gjennom samspill mellom molekyler* \
+Molekyler binder, gjenkjenner og påvirker hverandre gjennom kjemiske vekselvirkninger. Samspillet avhenger av omgivelsene, blant annet pH, temperatur og konsentrasjon.
+
+3. *Liv er avhengig av energiomsetning og kontroll over kjemiske reaksjoner* \
+Termodynamikk forklarer hvilke prosesser som er gunstige under gitte betingelser, mens kinetikk forklarer hvor raskt de skjer. Reaksjonskobling og enzymer gjør at celler kan drive og regulere nødvendige prosesser.
+
+4. *Biologiske systemer lagrer, bruker og viderefører informasjon* \
+Informasjon i DNA kommer til uttrykk gjennom RNA og proteiner. Molekylære mekanismer for kopiering, genuttrykk og regulering knytter denne informasjonen til cellens struktur og aktivitet.
+
+Så: tenk konseptuelt når du arbeider med fagstoffet, og **tenk kjemi!** Det er ikke meningen at du skal pugge alt. Prøv heller å forstå *hvorfor*.
 
 :::
 
